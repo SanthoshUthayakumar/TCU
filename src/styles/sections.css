@@ -257,3 +257,116 @@
 .band { position: relative; }
 .stat__num { transition: color 0.3s; }
 .stat:hover .stat__num { color: var(--accent); }
+/* Selected work: horizontal swipe row on phones */
+.stack__hint { display: none; }
+@media (max-width: 859px) {
+  .stack__hint { display: flex; align-items: center; gap: 8px; margin-top: 18px; font: 800 0.75rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); }
+  .stack__hint svg { animation: nudge 1.4s var(--ease) infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+  .stack { display: flex; gap: 14px; margin: 16px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .stack::-webkit-scrollbar { display: none; }
+  .stack__item { position: static; flex: 0 0 84%; max-width: 420px; margin-bottom: 0; scroll-snap-align: start; display: flex; }
+  .story { width: 100%; box-shadow: var(--shadow-sm); }
+  .story__body { padding: 20px; gap: 12px; }
+  .story__count { font-size: 3rem; }
+  .story__name { font-size: 2.2rem; }
+}
+/* Mobile: Services and Process cards scroll sideways */
+@media (max-width: 759px) {
+  .services__grid, .process__list { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 8px var(--pad) 12px; }
+  .services__grid::-webkit-scrollbar, .process__list::-webkit-scrollbar { display: none; }
+  .services__grid > .svc, .process__list > .pstep { flex: 0 0 78%; scroll-snap-align: start; }
+}
+
+/* ===== Fit text inside the Services and Process boxes (all screens) ===== */
+.svc, .pstep { container-type: inline-size; }
+.svc__name { font-size: clamp(1.6rem, 12cqi, 2.8rem); overflow-wrap: anywhere; }
+.svc__face { overflow: hidden; }
+.pstep { overflow: hidden; }
+.pstep__name { font-size: clamp(1.7rem, 12cqi, 2.4rem); overflow-wrap: anywhere; }
+.pstep__num { font-size: clamp(3rem, 22cqi, 5rem); }
+.pstep__text, .svc__line, .svc__item { overflow-wrap: anywhere; }
+.mob-extra { display: none; }
+.railprog { display: none; }
+
+/* Mobile: Instagram posts scroll sideways too */
+@media (max-width: 759px) {
+  .igsec__grid { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 6px var(--pad) 14px; }
+  .igsec__grid::-webkit-scrollbar { display: none; }
+  .igsec__grid > li { flex: 0 0 76%; scroll-snap-align: start; }
+}
+
+/* ===== Mobile experience: motion, decoration, extra content ===== */
+@media (max-width: 759px) {
+  .services__grid, .process__list, .igsec__grid, .gevent .gmasonry { scroll-behavior: smooth; scroll-padding-inline: var(--pad); }
+  .mob-extra { display: flex; }
+
+  /* ghost watermark behind the section */
+  .services, .process { position: relative; overflow: clip; }
+  .services > .wrap, .process > .wrap { position: relative; z-index: 1; }
+  .services::after, .process::after { position: absolute; right: -4vw; top: 10px; font: 800 30vw/0.8 var(--font-head); text-transform: uppercase; color: transparent; pointer-events: none; z-index: 0; animation: ghostDrift 16s ease-in-out infinite alternate; }
+  .services::after { content: 'Services'; -webkit-text-stroke: 1px rgba(124, 98, 48, 0.2); }
+  .process::after { content: 'Process'; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09); }
+
+  /* cards */
+  .services__grid > .svc, .process__list > .pstep { flex: 0 0 80%; }
+  .svc__btn { height: 340px; animation: none; }
+  .svc__face { padding: 24px 22px; gap: 10px; }
+  .svc__face--front { background: linear-gradient(160deg, #fff 55%, #efe8d6 100%); }
+  .svc__face--back { background: linear-gradient(160deg, var(--navy) 40%, var(--navy-deep) 100%); }
+  .svc__idx { font: 800 4.4rem/0.8 var(--font-head); color: transparent; -webkit-text-stroke: 1.5px var(--accent); letter-spacing: 0; }
+  .svc__line { font-size: 1rem; line-height: 1.45; }
+  .svc__flip { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .svc__item { font-size: 0.98rem; }
+  .pstep { padding: 24px 22px; min-height: 280px; display: flex; flex-direction: column; background: linear-gradient(160deg, var(--navy-2), var(--navy-deep)); }
+  .pstep__num { font-size: 4.2rem; color: transparent; -webkit-text-stroke: 1.5px var(--accent-2); }
+  .pstep__text { font-size: 1rem; line-height: 1.5; }
+
+  /* chips */
+  .svc__chips, .pstep__chips { flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .svc__chips b, .pstep__chips b { font: 700 0.68rem/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); background: rgba(255, 255, 255, 0.6); }
+  .pstep__chips { margin-top: auto; padding-top: 16px; }
+  .pstep__chips b { border-color: rgba(201, 169, 97, 0.5); color: var(--accent-2); background: rgba(201, 169, 97, 0.08); }
+
+  /* film-frame corners */
+  .svc__face--front::before, .pstep::before { content: ''; position: absolute; inset: 9px; pointer-events: none; background:
+    linear-gradient(var(--accent-2), var(--accent-2)) top left / 18px 2px no-repeat,
+    linear-gradient(var(--accent-2), var(--accent-2)) top left / 2px 18px no-repeat,
+    linear-gradient(var(--accent-2), var(--accent-2)) bottom right / 18px 2px no-repeat,
+    linear-gradient(var(--accent-2), var(--accent-2)) bottom right / 2px 18px no-repeat; }
+  .pstep { position: relative; }
+
+  /* light sweep */
+  .svc__face--front::after, .pstep::after, .igcard::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(201, 169, 97, 0.28) 50%, transparent 62%); transform: translateX(-130%); animation: sweep 5.5s ease-in-out infinite; }
+  .svc:nth-child(2) .svc__face--front::after, .pstep:nth-child(2)::after, .igsec__grid > li:nth-child(2) .igcard::after { animation-delay: 1.2s; }
+  .svc:nth-child(3) .svc__face--front::after, .pstep:nth-child(3)::after, .igsec__grid > li:nth-child(3) .igcard::after { animation-delay: 2.4s; }
+  .svc:nth-child(4) .svc__face--front::after, .pstep:nth-child(4)::after, .igsec__grid > li:nth-child(4) .igcard::after { animation-delay: 3.6s; }
+  .igcard { position: relative; }
+  .igcard:active, .svc__btn:active, .pstep:active, .gtile__btn:active { filter: brightness(0.96); }
+  .igcard__tag { animation: tagPulse 2.2s ease-out infinite; }
+
+  /* film-strip progress */
+  .railprog { display: flex; align-items: center; gap: 12px; margin-top: 8px; --rp: rgba(14, 27, 44, 0.22); color: var(--slate); }
+  .railprog--dark { --rp: rgba(255, 255, 255, 0.24); color: var(--on-dark-muted); }
+  .railprog__hint { display: inline-flex; align-items: center; gap: 4px; font: 800 0.7rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; overflow: hidden; max-width: 90px; transition: opacity 0.4s, max-width 0.5s var(--ease); }
+  .railprog--dark .railprog__hint { color: var(--accent-2); }
+  .railprog__hint svg { animation: railNudge 1.3s var(--ease) infinite; }
+  .railprog__hint.is-gone { opacity: 0; max-width: 0; }
+  .railprog__track { position: relative; flex: 1; height: 10px; background: repeating-linear-gradient(90deg, var(--rp) 0 3px, transparent 3px 8px); border-radius: 2px; }
+  .railprog__thumb { position: absolute; top: -2px; height: 14px; border-radius: 3px; background: var(--accent-2); box-shadow: 0 0 12px rgba(201, 169, 97, 0.7); transition: left 0.12s linear; }
+  .railprog__count { font: 800 0.75rem/1 var(--font-head); letter-spacing: 0.12em; }
+
+  /* centre card grows, neighbours settle back (where supported) */
+  @supports (animation-timeline: view(inline)) {
+    .services__grid > .svc, .process__list > .pstep, .igsec__grid > li, .gevent .gtile { animation: railFocus linear both; animation-timeline: view(inline); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes railFocus { 0% { scale: 0.9; } 35%, 65% { scale: 1; } 100% { scale: 0.9; } }
+@keyframes sweep { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes ghostDrift { from { transform: translateX(0); } to { transform: translateX(-6vw); } }
+@keyframes railNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes tagPulse { 0% { box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.6); } 100% { box-shadow: 0 0 0 10px rgba(201, 169, 97, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .services::after, .process::after, .svc__face--front::after, .pstep::after, .igcard::after, .igcard__tag, .railprog__hint svg { animation: none !important; }
+  .services__grid > .svc, .process__list > .pstep, .igsec__grid > li, .gevent .gtile { animation: none !important; }
+}

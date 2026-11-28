@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Reveal3D from '../motion/Reveal3D';
 import RiseText from '../motion/RiseText';
 import useReducedMotion from '../../hooks/useReducedMotion';
+import RailProgress from '../ui/RailProgress';
 import services from '../../data/services';
 
 function Flip({ svc, index }) {
@@ -16,6 +17,7 @@ function Flip({ svc, index }) {
             <span className="svc__idx">{String(index + 1).padStart(2, '0')}</span>
             <span className="svc__name">{svc.name}</span>
             <span className="svc__line">{svc.front}</span>
+            {svc.tags && <span className="svc__chips mob-extra">{svc.tags.map((t) => <b key={t}>{t}</b>)}</span>}
             {!reduced && <span className="svc__flip">View details</span>}
           </span>
           <span className="svc__face svc__face--back">
@@ -37,6 +39,7 @@ export default function ServicesSection({ heading = true }) {
         <ul className="services__grid">
           {services.map((s, i) => <Flip svc={s} index={i} key={s.id} />)}
         </ul>
+        <RailProgress />
       </div>
     </section>
   );

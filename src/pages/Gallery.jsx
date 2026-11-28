@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import CategoryFilter from '../components/work/CategoryFilter';
 import Lightbox from '../components/work/Lightbox';
+import RailProgress from '../components/ui/RailProgress';
 import Wipe from '../components/motion/Wipe';
 import RiseText from '../components/motion/RiseText';
 import useReducedMotion from '../hooks/useReducedMotion';
@@ -21,6 +22,15 @@ export default function Gallery() {
     return o;
   }, [cats]);
   const items = active === 'All' ? gallery : gallery.filter((g) => g.category === active);
+  // Group photos by event (project), keeping the project order from the data file.
+  const groups = useMemo(() => {
+    const map = new Map();
+    items.forEach((g) => {
+      if (!map.has(g.slug)) map.set(g.slug, { slug: g.slug, title: g.title, category: g.category, photos: [] });
+      map.get(g.slug).photos.push(g);
+    });
+    return [...map.values()];
+  }, [items]);
 
   return (
     <div className="page page--gallery">
@@ -34,18 +44,27 @@ export default function Gallery() {
       {gallery.length ? (
         <section className="wrap" aria-label="Photos">
           <CategoryFilter categories={cats} active={active} onChange={setActive} counts={counts} />
-          <ul className="gmasonry">
-            <AnimatePresence initial={false}>
-              {items.map((g) => (
-                <motion.li key={g.id} className="gtile" initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.3 }}>
-                  <button type="button" className="gtile__btn" onClick={() => setOpen({ src: g.src, alt: g.alt, caption: `${g.title} / ${g.category}${g.caption ? `. ${g.caption}` : ''}` })} aria-label={`View large: ${g.alt}`}>
-                    <Wipe><img src={g.src} alt={g.alt} loading="lazy" decoding="async" style={{ aspectRatio: g.ratio }} /></Wipe>
-                    <span className="gtile__cap">{g.title}</span>
-                  </button>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </ul>
+          {groups.map((grp) => (
+            <section key={grp.slug} className="gevent" aria-label={grp.title}>
+              <div className="gevent__head">
+                <h2 className="gevent__title">{grp.title}</h2>
+                <span className="gevent__meta">{grp.category} &middot; {grp.photos.length} {grp.photos.length === 1 ? 'photo' : 'photos'}</span>
+              </div>
+              <ul className="gmasonry">
+                <AnimatePresence initial={false}>
+                  {grp.photos.map((g) => (
+                    <motion.li key={g.id} className="gtile" initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.3 }}>
+                      <button type="button" className="gtile__btn" onClick={() => setOpen({ src: g.src, alt: g.alt, caption: `${g.title} / ${g.category}${g.caption ? `. ${g.caption}` : ''}` })} aria-label={`View large: ${g.alt}`}>
+                        <Wipe><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /></Wipe>
+                        <span className="gtile__cap">{g.title}</span>
+                      </button>
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
+              </ul>
+              <RailProgress />
+            </section>
+          ))}
         </section>
       ) : (
         <p className="empty">No photos yet. Add panels to a project in src/data/projects.js.</p>

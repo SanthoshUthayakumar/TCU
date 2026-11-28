@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import RiseText from '../motion/RiseText';
 import TiltCard from '../motion/TiltCard';
+import RailProgress from '../ui/RailProgress';
 import Button from '../ui/Button';
 import { extProps, instagramPermalink, instagramProfile } from '../../utils/links';
 import site from '../../data/site';
@@ -52,6 +53,7 @@ export default function InstagramSection({ limit = 6 }) {
       <ul className="igsec__grid">
         {posts.map((p, i) => <li key={p.link}><Card post={p} index={i} /></li>)}
       </ul>
+      <RailProgress />
     </div></section>
   );
 }

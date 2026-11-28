@@ -87,3 +87,24 @@
 .pcard { transition: box-shadow 0.4s var(--ease); }
 .gtile__btn { transition: box-shadow 0.4s var(--ease); }
 .gtile__btn:hover { box-shadow: var(--shadow); }
+
+/* Gallery grouped by event */
+.gevent { padding-bottom: clamp(20px, 3vw, 36px); }
+.gevent__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 8px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.gevent__title { font: 800 clamp(1.5rem, 3.4vw, 2.4rem)/1 var(--font-head); text-transform: uppercase; }
+.gevent__meta { font: 700 0.75rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); }
+.gevent .gmasonry { padding-bottom: 0; }
+
+/* Mobile: each event's photos (and the filter chips) scroll sideways */
+@media (max-width: 759px) {
+  .page--gallery .cfilter { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .page--gallery .cfilter::-webkit-scrollbar { display: none; }
+  .page--gallery .cfilter__btn { flex: 0 0 auto; white-space: nowrap; }
+  .gevent .gmasonry { columns: auto; display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .gevent .gmasonry::-webkit-scrollbar { display: none; }
+  .gevent .gtile { flex: 0 0 82%; margin-bottom: 0; scroll-snap-align: start; }
+}
+
+/* Uniform photo sizes: 4/5 on laptop/desktop (cover included), 3/2 on mobile */
+.gevent .gtile__btn img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 759px) { .gevent .gtile__btn img { aspect-ratio: 3 / 2; } }
