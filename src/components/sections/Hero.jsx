@@ -127,7 +127,7 @@ export default function Hero() {
         </div>
 
         <motion.div className="hero__top" style={live({ opacity: uiOp })}>
-          <p className="eyebrow">{site.disciplines.join('  - ')}</p>
+          
           <Timecode reduced={reduced} />
         </motion.div>
 
