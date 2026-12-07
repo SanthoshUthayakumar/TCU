@@ -137,7 +137,7 @@ export default function Hero() {
             <Magnetic><BookButton variant="ghost" size={wide ? 'lg' : 'sm'} /></Magnetic>
           </div>
           
-          <p className="hero__cue" aria-hidden="true"><span>Scroll</span><i /></p>
+          
         </motion.div>
       </div>
     </section>
